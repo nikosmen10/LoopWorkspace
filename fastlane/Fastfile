@@ -64,7 +64,7 @@ platform :ios do
         "com.#{BUNDLE_ID_PREFIX}.loopkit.Loop.LoopWidgetExtension"
       ]
     )
-
+    sh("security find-identity -v -p codesigning \"$HOME/Library/Keychains/fastlane_tmp_keychain-db\"")
     mapping = Actions.lane_context[
       SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING
     ]
