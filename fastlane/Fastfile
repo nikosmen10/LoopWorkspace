@@ -116,7 +116,7 @@ platform :ios do
       code_sign_identity: "Apple Distribution",
       targets: ["Loop Widget Extension"]
     )
-
+    sh("xcodebuild -workspace ./LoopWorkspace.xcworkspace -scheme LoopWorkspace -configuration Release -destination 'generic/platform=iOS' -showBuildSettings | grep -E 'PRODUCT_BUNDLE_IDENTIFIER|DEVELOPMENT_TEAM|CODE_SIGN_STYLE|CODE_SIGN_IDENTITY|PROVISIONING_PROFILE_SPECIFIER|PROVISIONING_PROFILE ='")
     gym(
       export_method: "app-store",
       scheme: "LoopWorkspace",
