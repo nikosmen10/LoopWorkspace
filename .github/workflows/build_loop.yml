@@ -209,6 +209,11 @@ jobs:
           submodules: recursive
           ref: ${{ env.TARGET_BRANCH }}
 
+      - name: Locate Xcode workspace
+        run: |
+          pwd
+          find . -maxdepth 5 \( -name "*.xcworkspace" -o -name "*.xcodeproj" \) -print
+
       # Customize Loop: Download and apply patches
       - name: Customize Loop
         run: |
